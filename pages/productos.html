@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<!-- lux:head:start (generado por tools/apply-head.py: no editar a mano) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://*.storage.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="theme-color" content="#050d1c">
+<meta name="description" content="Catálogo completo de Luxwave Express: celulares, laptops, tablets, monitores y accesorios. Filtra por categoría y encuentra el equipo perfecto para ti.">
+<link rel="canonical" href="https://ammymurillo.github.io/LuxWaveExpress/pages/productos.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Luxwave Express">
+<meta property="og:locale" content="es_PA">
+<meta property="og:title" content="Catálogo de productos | Luxwave Express">
+<meta property="og:description" content="Catálogo completo de Luxwave Express: celulares, laptops, tablets, monitores y accesorios. Filtra por categoría y encuentra el equipo perfecto para ti.">
+<meta property="og:url" content="https://ammymurillo.github.io/LuxWaveExpress/pages/productos.html">
+<meta property="og:image" content="https://ammymurillo.github.io/LuxWaveExpress/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luxwave Express — tecnología en Panamá">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Catálogo de productos | Luxwave Express">
+<meta name="twitter:description" content="Catálogo completo de Luxwave Express: celulares, laptops, tablets, monitores y accesorios. Filtra por categoría y encuentra el equipo perfecto para ti.">
+<meta name="twitter:image" content="https://ammymurillo.github.io/LuxWaveExpress/assets/og-image.jpg">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- lux:head:end -->
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de productos | Luxwave Express</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/products.css">
+<link rel="stylesheet" href="../css/layout.css"></head>
+<body data-page="productos">
+
+<!-- NAVBAR -->
+<div id="site-nav"></div>
+
+<!-- HERO -->
+<div class="products-hero">
+  <div class="section-tag" style="margin:0 auto 16px">Catálogo Completo</div>
+  <h1 class="section-title" style="text-align:center">Nuestros <span class="highlight">Productos</span></h1>
+  <p class="section-subtitle" style="text-align:center;margin:0 auto">Encuentra el equipo perfecto para ti. Filtra por categoría y explora nuestro catálogo actualizado.</p>
+</div>
+
+<!-- FILTERS BAR -->
+<div class="filters-bar">
+  <div class="container filters-inner" id="filtersInner">
+    <button class="filter-btn active" data-cat="all" onclick="filterProducts('all', this)">
+      Todos <span class="count" id="count-all">0</span>
+    </button>
+    <button class="filter-btn" data-cat="celulares" onclick="filterProducts('celulares', this)">
+      Celulares <span class="count" id="count-celulares">0</span>
+    </button>
+    <button class="filter-btn" data-cat="laptops" onclick="filterProducts('laptops', this)">
+      Laptops <span class="count" id="count-laptops">0</span>
+    </button>
+    <button class="filter-btn" data-cat="tablets" onclick="filterProducts('tablets', this)">
+      Tablets <span class="count" id="count-tablets">0</span>
+    </button>
+    <button class="filter-btn" data-cat="monitores" onclick="filterProducts('monitores', this)">
+      Monitores <span class="count" id="count-monitores">0</span>
+    </button>
+    <button class="filter-btn" data-cat="accesorios" onclick="filterProducts('accesorios', this)">
+      Accesorios <span class="count" id="count-accesorios">0</span>
+    </button>
+
+    <div class="filters-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Buscar producto..." id="searchInput" oninput="searchProducts(this.value)">
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div class="products-section">
+  <div class="container">
+    <div class="products-grid" id="productsGrid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="site-footer"></div>
+<script src="../js/supabase-config.js"></script><script src="../js/supabase-client.js"></script><script src="../js/commerce.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/product-modal.js"></script>
+<script src="../js/seo.js"></script>
+<script src="../js/products.js"></script>
+</body>
+</html>
+
+

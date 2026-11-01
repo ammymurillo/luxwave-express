@@ -1,0 +1,4 @@
+[functions.luxwave-api]
+# We validate user access tokens ourselves inside the function. Public checkout/track actions
+# must also accept requests without a user session, so the platform JWT gate is disabled.
+verify_jwt = false

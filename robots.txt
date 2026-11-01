@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /LuxWaveExpress/pages/acceso.html
+Disallow: /LuxWaveExpress/pages/registro.html
+Disallow: /LuxWaveExpress/pages/perfil.html
+Disallow: /LuxWaveExpress/pages/pagos.html
+Disallow: /LuxWaveExpress/pages/compra.html
+Disallow: /LuxWaveExpress/pages/checkout.html
+Disallow: /LuxWaveExpress/pages/admin.html
+
+Sitemap: https://ammymurillo.github.io/LuxWaveExpress/sitemap.xml

@@ -1,0 +1,1 @@
+# Supabase: crear proyecto vacío, primer admin, ajustar checkout, desplegar Edge Function `luxwave-api`; configurar secretos `SUPABASE_SERVICE_ROLE_KEY` y opcionalmente los datos de correo si se habilita proveedor. La clave publicable del frontend va en `js/supabase-config.js`. Ver `supabase_setup/README-SUPABASE.md`.

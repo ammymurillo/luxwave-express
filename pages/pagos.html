@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- lux:head:start (generado por tools/apply-head.py: no editar a mano) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://*.storage.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="theme-color" content="#050d1c">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- lux:head:end -->
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis pedidos | Luxwave Express</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/commerce.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body data-page="cuenta">
+<div id="site-nav"></div>
+<main class="commerce-page">
+  <div class="container cart-layout">
+    <div class="commerce-heading">
+      <div class="section-tag">Seguimiento</div>
+      <h1 class="section-title">Mis <span class="highlight">pedidos</span></h1>
+    </div>
+
+    <section class="commerce-card">
+      <div class="tab-links" id="tabLinks">
+        <a href="perfil.html">Mi perfil</a>
+        <a class="active" href="pagos.html">Mis pedidos</a>
+      </div>
+      <div id="ordersList" aria-live="polite"><p class="muted">Cargando tus pedidos…</p></div>
+    </section>
+
+    <section class="commerce-card" style="margin-top:22px">
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin-bottom:6px">Buscar un pedido</h2>
+      <p class="muted" style="margin-bottom:14px;font-size:.88rem">Escribe tu número de pedido y el teléfono o correo que usaste al comprar.</p>
+      <form class="lookup" id="lookupForm" novalidate>
+        <label class="field"><span class="lbl">Número de pedido</span><input id="lk_number" placeholder="LWX-000123" autocomplete="off"></label>
+        <label class="field"><span class="lbl">Teléfono o correo</span><input id="lk_contact" autocomplete="off"></label>
+        <button class="btn btn-primary" id="lk_btn" type="submit">Buscar</button>
+      </form>
+      <p class="form-error" id="lk_error" role="alert" hidden style="margin-top:12px"></p>
+      <div id="lookupResult" style="margin-top:16px"></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/supabase-config.js"></script><script src="../js/supabase-client.js"></script><script src="../js/commerce.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/orders-ui.js"></script>
+<script src="../js/pagos.js"></script>
+</body>
+</html>
+
+

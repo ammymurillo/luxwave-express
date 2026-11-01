@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- lux:head:start (generado por tools/apply-head.py: no editar a mano) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://*.storage.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="theme-color" content="#050d1c">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- lux:head:end -->
+
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finalizar compra | Luxwave Express</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/commerce.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body data-page="carrito">
+<div id="site-nav"></div>
+<main class="commerce-page">
+  <div class="container checkout-wrap">
+    <div class="commerce-heading">
+      <div class="section-tag">Finalizar compra</div>
+      <h1 class="section-title">Confirma tu <span class="highlight">pedido</span></h1>
+      <p>No necesitas cuenta. Pagas por el método que elijas; no se cobra nada en línea.</p>
+    </div>
+
+    <div class="commerce-card" id="coEmpty" hidden>
+      <div class="empty-state">
+        <h2>Tu carrito está vacío</h2>
+        <p>Agrega productos para continuar con tu pedido.</p>
+        <a class="btn btn-primary" href="productos.html">Ver productos</a>
+      </div>
+    </div>
+
+    <div class="checkout-layout" id="coMain" hidden>
+      <form class="co-form" id="coForm" novalidate>
+        <div id="coBanner" class="banner" role="alert" aria-live="assertive" hidden></div>
+        <div class="co-account" id="coAccount"></div>
+
+        <section class="co-card" aria-labelledby="st1">
+          <div class="co-step" id="st1"><i>1</i> Tus datos</div>
+          <div class="field-grid">
+            <div class="field-grid two">
+              <label class="field" data-for="c_name"><span class="lbl">Nombre</span><input id="c_name" autocomplete="given-name" maxlength="60"></label>
+              <label class="field" data-for="c_lastName"><span class="lbl">Apellido</span><input id="c_lastName" autocomplete="family-name" maxlength="60"></label>
+            </div>
+            <div class="field-grid two">
+              <label class="field" data-for="c_phone"><span class="lbl">Teléfono / WhatsApp</span><input id="c_phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="6000-0000"></label>
+              <label class="field" data-for="c_email"><span class="lbl">Correo <em>(opcional, para tu confirmación)</em></span><input id="c_email" type="email" autocomplete="email" maxlength="100"></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="co-card" aria-labelledby="st2">
+          <div class="co-step" id="st2"><i>2</i> Entrega</div>
+          <div class="choices" id="coDelivery"></div>
+          <div class="address-block" id="coAddress" hidden>
+            <div class="field-grid two">
+              <label class="field" data-for="d_province"><span class="lbl">Provincia / comarca</span><select id="d_province" autocomplete="address-level1"></select></label>
+              <label class="field" data-for="d_district"><span class="lbl">Distrito / corregimiento</span><input id="d_district" autocomplete="address-level2" maxlength="80"></label>
+            </div>
+            <label class="field" data-for="d_address"><span class="lbl">Dirección completa</span><textarea id="d_address" autocomplete="street-address" maxlength="300" placeholder="Calle, edificio o casa, número"></textarea></label>
+            <label class="field" data-for="d_reference"><span class="lbl">Punto de referencia <em>(opcional)</em></span><input id="d_reference" maxlength="200"></label>
+          </div>
+        </section>
+
+        <section class="co-card" aria-labelledby="st3">
+          <div class="co-step" id="st3"><i>3</i> Pago</div>
+          <div class="choices" id="coPayment"></div>
+          <span class="field-error" id="payError" hidden></span>
+          <div id="coPayInfo"></div>
+          <div class="upload" id="coUpload" hidden>
+            <label for="c_receipt"><b>Comprobante de pago</b> <em style="color:var(--gray);font-style:normal">(opcional ahora)</em></label>
+            <input type="file" id="c_receipt" accept="image/jpeg,image/png,image/webp,application/pdf">
+            <small>Puedes adjuntarlo ahora o después de pagar, desde “Mis pedidos”. Imagen o PDF.</small>
+            <span class="field-error" id="receiptError" hidden></span>
+          </div>
+        </section>
+
+        <section class="co-card">
+          <label class="field" data-for="c_notes"><span class="lbl">Notas del pedido <em>(opcional)</em></span><textarea id="c_notes" maxlength="500" placeholder="Horario preferido, color, indicaciones…"></textarea></label>
+        </section>
+
+        <input class="hp" id="coHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary btn-lg co-submit" id="coSubmit" type="submit">Confirmar pedido</button>
+        <p class="form-note">Al confirmar, te contactaremos por WhatsApp o correo para coordinar el pago y la entrega.</p>
+      </form>
+
+      <aside class="co-summary" id="coSummary" aria-label="Resumen del pedido"></aside>
+    </div>
+
+    <section id="coDone" hidden></section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/supabase-config.js"></script><script src="../js/supabase-client.js"></script><script src="../js/commerce.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/orders-ui.js"></script>
+<script src="../js/checkout.js"></script>
+</body>
+</html>
+
+

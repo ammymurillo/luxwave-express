@@ -1,0 +1,65 @@
+# Migración de LuxWave Express a Supabase
+
+## Estado
+
+Este paquete prepara la estructura de datos y el procedimiento. Todavía no cambia el sitio publicado: la tienda actual usa un Google Sheet público para leer productos y Google Apps Script para crear pedidos, gestionar clientes, guardar comprobantes y administrar el inventario. No tengo acceso al proyecto de Supabase ni a las hojas privadas; por eso no se puede ejecutar el corte ni migrar pedidos/cuentas desde este ZIP.
+
+## Qué reemplazará a qué
+
+| Hoy | Con Supabase |
+|---|---|
+| Google Sheet publicado (catálogo) | PostgreSQL `products`; lectura pública limitada al catálogo |
+| Hojas `Pedidos`, `Usuarios`, `Auditoría` | `orders`, `order_items`, `profiles`, `user_roles`, `order_events` |
+| Apps Script | Supabase Auth + Edge Functions/RPC para checkout y operaciones privilegiadas |
+| Drive para fotos/comprobantes | Supabase Storage; imágenes públicas, comprobantes en bucket privado |
+| Usuario/contraseña propio | Supabase Auth; el panel usa roles que solo el dueño asigna |
+
+## Qué incluye `schema.sql`
+
+Esquema inicial con catálogo, perfiles, roles, pedidos, artículos de pedido, eventos y configuración de checkout. RLS está activado. El público solo puede leer productos y la configuración pública; un cliente autenticado solo puede leer su perfil y pedidos; `admin`/`staff` se asignan desde la consola, nunca desde el registro web. No hay inserción pública de pedidos: falta implementar la función segura de checkout para recalcular precio/impuestos/envío y descontar stock de forma atómica. No se debe desplegar el sitio contra este esquema hasta terminar esa función y probar políticas.
+
+## Preparar el proyecto
+
+1. Crea un proyecto Supabase y guárdate la región/URL.
+2. En **SQL Editor**, revisa y ejecuta `schema.sql` una sola vez en una base nueva.
+3. En **Authentication → URL Configuration**, agrega la URL exacta del sitio y las URLs de redirección usadas para confirmación/recuperación.
+4. En **Authentication → Providers → Email**, activa confirmación de correo y recuperación. Define mínimo de 12 caracteres para claves nuevas. Si el plan ofrece protección contra claves filtradas, actívala.
+5. Crea buckets: `product-images` público (solo lectura pública; escritura de admin) y `receipts` privado (sin lectura pública). Las políticas de Storage se deben completar con el despliegue de funciones.
+6. En el panel, registra tu cuenta propietaria. Busca su UUID en **Authentication → Users** y asigna el rol de admin desde SQL Editor:
+
+```sql
+insert into public.user_roles (user_id, role)
+values ('UUID_DE_TU_CUENTA', 'admin');
+```
+
+No insertes ahí usuarios que no sean de confianza. Para un empleado, asigna `staff` y limita su acceso en las políticas/funciones antes de crearle acceso.
+
+## Usuarios del panel
+
+El formulario público de registro crea usuarios clientes; jamás debe aceptar un campo `role`. El primer admin se crea manualmente en Auth y el dueño agrega su UUID en `user_roles`. A partir de ahí el dueño da de alta empleados como cuentas en Auth y les concede un rol controlado. El navegador puede ocultar o mostrar el panel, pero la autorización efectiva se verifica en RLS y en cada Edge Function.
+
+## Contraseñas y sesiones
+
+Supabase Auth valida credenciales y almacena hashes con bcrypt y sal aleatoria; el sitio no guarda contraseñas. Activa confirmación por correo, recuperación, mínimo recomendado de 12 caracteres, claves únicas y MFA para administradores. El proyecto existente guarda contraseñas en un formato propio de Apps Script: esos hashes no se pueden importar como contraseñas de Auth. Al migrar, los clientes necesitarán restablecer su clave o crearla otra vez; no exportes ni copies hashes al nuevo sistema. La clave de `service_role`/secret nunca va en el HTML ni en JavaScript publicado; solo debe ir como secreto de Edge Functions.
+
+## Migración y corte
+
+1. Exporta `Productos`, `Pedidos`, `Usuarios` y, si existe, `Auditoría` a CSV privado. No publiques pedidos ni usuarios.
+2. Transforma columnas del catálogo: `originalPrice` → `original_price`, `shortDesc` → `short_desc`, `images`/`specs` a arreglos JSON; importa filas preservando IDs.
+3. Implementa Edge Functions: registro/login con perfil, checkout transaccional, adjuntar comprobante, consulta/seguimiento, lista/actualización de pedidos, roles/usuarios y CRUD de productos/imágenes. El servidor debe recomputar el total desde `products` y bloquear stock concurrentemente.
+4. Cambia `js/sheets.js`/`js/data.js` para cargar y editar `products` desde Supabase; cambia `js/api.js`, `js/acceso.js`, checkout, pagos y admin para usar Supabase Auth/funciones. Actualiza la CSP de todas las páginas para el dominio del proyecto.
+5. Prueba en una copia privada y compara catálogo, inventario, pedidos, impuestos, cancelaciones, roles, archivos y recuperación de contraseña. Programa el corte: detener cambios en el Sheet, importar el último delta, publicar el frontend, verificar pedidos y conservar el Sheet como respaldo temporal de solo lectura.
+
+## Información necesaria para terminarlo en el sitio
+
+- URL del proyecto Supabase y su **publishable key** (o la `anon` key de proyectos antiguos). Esa clave es pública por diseño, pero las tablas requieren RLS.
+- Exportación privada CSV de `Pedidos`, `Usuarios` y cualquier dato que quieras conservar. El catálogo actual es una hoja CSV publicada, pero aún necesito un archivo exportado para cargar y reconciliar datos.
+- Elegir si las cuentas de clientes existentes deberán restablecer su contraseña y si habrá empleados además del propietario.
+
+No compartas `service_role`, secret keys, contraseña de Google/Supabase ni claves de clientes por chat. Si compartes secretos en un lugar equivocado, rótalos.
+
+## Fuentes de seguridad
+
+- [Supabase: asegurar datos y claves](https://supabase.com/docs/guides/database/secure-data)
+- [Supabase: seguridad de contraseñas](https://supabase.com/docs/guides/auth/password-security)
+- [Supabase: políticas RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)

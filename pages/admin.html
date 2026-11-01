@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<!-- lux:head:start (generado por tools/apply-head.py: no editar a mano) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://*.storage.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="theme-color" content="#050d1c">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- lux:head:end -->
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de administración | Luxwave Express</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/checkout.css"></head>
+<body>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" style="display:none">
+  <header class="admin-topbar">
+    <button class="nav-icon-btn" id="adminMenuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="adminSidebar"><span data-icon="menu"></span></button>
+    <span class="admin-topbar-title"><img class="brand-logo" src="../assets/luxwave-logo-circle.png" alt="" width="34" height="34"> Panel de administración</span>
+  </header>
+  <div class="admin-overlay" id="adminOverlay"></div>
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-logo">
+        <img class="brand-logo" src="../assets/luxwave-logo-circle.png" alt="">
+        <span>Luxwave Admin</span>
+      </div>
+
+      <div class="sidebar-section-label">Principal</div>
+      <ul class="sidebar-nav">
+        <li><a class="active" onclick="showSection('overview')" data-section="overview">
+          <span class="icon" data-icon="layout-dashboard"></span>Resumen
+        </a></li>
+        <li><a onclick="showSection('products')" data-section="products">
+          <span class="icon" data-icon="package"></span>Productos
+        </a></li>
+        <li><a onclick="showSection('add-product')" data-section="add-product">
+          <span class="icon" data-icon="plus-circle"></span>Añadir Producto
+        </a></li>
+        <li><a onclick="showSection('payments')" data-section="payments"><span class="icon" data-icon="receipt"></span>Pedidos</a></li>
+        <li><a onclick="showSection('users')" data-section="users"><span class="icon" data-icon="users"></span>Usuarios</a></li>
+      </ul>
+
+      <div class="sidebar-section-label">Ajustes</div>
+      <ul class="sidebar-nav">
+        <li><a href="../index.html" target="_blank">
+          <span class="icon" data-icon="arrow-left"></span>Volver al sitio
+        </a></li>
+      </ul>
+
+      <div class="sidebar-bottom">
+        <ul class="sidebar-nav">
+          <li><a onclick="revokeAllSessions()" style="color:var(--gray-light)" title="Cierra las sesiones de esta cuenta de administrador">
+            <span class="icon" data-icon="shield-check"></span>Cerrar sesiones del administrador
+          </a></li>
+          <li><a onclick="doLogout()" style="color:var(--danger)">
+            <span class="icon" data-icon="log-out"></span>Cerrar Sesión
+          </a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- OVERVIEW -->
+      <div class="admin-section active" id="section-overview">
+        <div class="admin-header">
+          <div>
+            <h1>Panel Administrativo</h1>
+            <p>Bienvenido al panel de administración de Luxwave Express</p>
+          </div>
+          <div style="font-size:0.85rem;color:var(--gray)" id="adminDate"></div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <!-- Filled by JS -->
+        </div>
+
+        <div style="margin-top:24px">
+          <!-- Product summary -->
+          <div class="admin-table-wrap">
+            <div class="table-header">
+              <h3>Inventario Rápido</h3>
+              <button class="btn btn-ghost btn-sm" onclick="showSection('products')">Ver todos →</button>
+            </div>
+            <div id="inventorySummary">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS LIST -->
+      <div class="admin-section" id="section-products">
+        <div class="admin-header">
+          <div>
+            <h1>Productos</h1>
+            <p id="productsCount">Catálogo actual</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="showSection('add-product')">Añadir</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <div class="table-header">
+            <h3>Catálogo completo</h3>
+          </div>
+          <div id="productsList"><!-- Filled by JS --></div>
+        </div>
+      </div>
+
+      <!-- ADD / EDIT PRODUCT -->
+      <div class="admin-section" id="section-add-product">
+        <div class="admin-header">
+          <div>
+            <h1 id="productFormTitle">Añadir Producto</h1>
+            <p>Completa la información del producto</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="resetProductForm()">↺ Limpiar</button>
+        </div>
+
+        <div class="admin-table-wrap" style="padding:32px">
+          <form id="productForm" onsubmit="saveProduct(event)">
+            <input type="hidden" id="editProductId">
+            <div class="product-form-grid">
+              <div class="form-group">
+                <label>Nombre del producto</label>
+                <input type="text" class="form-control" id="p_name" required placeholder="Ej: iPhone 16 Pro Max">
+              </div>
+              <div class="form-group">
+                <label>Categoría</label>
+                <select class="form-control" id="p_category" required onchange="updateCategoryPreview()">
+                  <option value="">Selecciona...</option>
+                  <option value="celulares">Celulares</option>
+                  <option value="laptops">Laptops</option>
+                  <option value="tablets">Tablets</option>
+                  <option value="monitores">Monitores</option>
+                  <option value="accesorios">Accesorios</option>
+                </select>
+                <small id="categoryPreview" style="display:block;margin-top:6px;color:var(--gray);font-size:0.78rem">El ícono del producto se asigna automáticamente según la categoría</small>
+              </div>
+              <div class="form-group full-width">
+                <label>Imagen del producto (opcional)</label>
+                <input type="file" class="form-control" id="p_image" accept="image/*" multiple onchange="previewProductImage()">
+                <small style="display:block;margin-top:6px;color:var(--gray);font-size:0.78rem">
+                  Sube una imagen desde tus archivos. Si lo dejas vacío, se muestra el ícono según la categoría.
+                </small>
+                <div id="imagePreviewWrap" style="display:none;margin-top:10px">
+                  <img id="imagePreview" src="" alt="Vista previa" style="max-width:160px;max-height:160px;border-radius:10px;border:1px solid rgba(255,255,255,0.1)">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Precio (USD)</label>
+                <input type="number" class="form-control" id="p_price" required placeholder="999" min="0">
+              </div>
+              <div class="form-group">
+                <label>Precio original (tachado)</label>
+                <input type="number" class="form-control" id="p_original_price" placeholder="1199 (opcional)" min="0">
+              </div>
+              <div class="form-group">
+                <label>Estado *</label>
+                <select class="form-control" id="p_status" required>
+                  <option value="disponible">Disponible</option>
+                  <option value="bajo-stock">Bajo Stock</option>
+                  <option value="agotado">Agotado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Condición</label>
+                <select class="form-control" id="p_condition">
+                  <option value="Nuevo">Nuevo</option>
+                  <option value="Reacondicionado">Reacondicionado</option>
+                  <option value="Usado">Usado</option>
+                  <option value="Usado">Poco uso</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Unidades en stock</label>
+                <input type="number" class="form-control" id="p_stock" placeholder="10" min="0" value="1">
+              </div>
+              <div class="form-group">
+                <label>Opciones</label>
+                <div style="display:flex;gap:16px;margin-top:10px">
+                  <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;text-transform:none;letter-spacing:0">
+                    <input type="checkbox" id="p_featured" style="accent-color:var(--blue)"> Destacado
+                  </label>
+                  <label style="display:flex;align-items:center;gap:8px;font-size:0.875rem;text-transform:none;letter-spacing:0">
+                    <input type="checkbox" id="p_new" style="accent-color:var(--blue)"> Nuevo
+                  </label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label>Descripción corta</label>
+                <input type="text" class="form-control" id="p_short_desc" required placeholder="Una línea descriptiva del producto" maxlength="80">
+              </div>
+              <div class="form-group full-width">
+                <label>Descripción completa</label>
+                <textarea class="form-control" id="p_description" placeholder="Descripción detallada del producto..." style="min-height:120px"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label>Especificaciones (una por línea)</label>
+                <textarea class="form-control" id="p_specs" placeholder="Pantalla 6.7 AMOLED 120Hz&#10;Procesador Snapdragon 8 Gen 3&#10;RAM 12GB / 256GB" style="min-height:120px"></textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Guardar Producto
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="resetProductForm()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="admin-section" id="section-payments">
+        <div class="admin-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+          <div><h1>Pedidos</h1><p>Pedidos de clientes: pagos, comprobantes y envíos</p></div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <select id="orderFilter" class="form-control" style="width:200px" onchange="renderPayments()" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option><option>Pendiente de pago</option><option>Comprobante recibido</option>
+              <option>Pagado</option><option>Enviado</option><option>Entregado</option><option>Cancelado</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="renderPayments()">Actualizar</button>
+          </div>
+        </div>
+        <div class="admin-table-wrap"><div id="paymentsList" aria-live="polite"></div></div>
+      </div>
+      <div class="admin-section" id="section-users"><div class="admin-header"><div><h1>Usuarios</h1><p>Cuentas registradas en la tienda</p></div></div><div class="admin-table-wrap"><div id="usersList"></div></div></div>
+
+    </main>
+  </div>
+</div>
+<script src="../js/supabase-config.js"></script><script src="../js/supabase-client.js"></script><script src="../js/commerce.js"></script>
+<script src="../js/icons.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/orders-ui.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
+
+
+
