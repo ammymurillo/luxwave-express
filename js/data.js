@@ -18,21 +18,73 @@ const LuxwaveData = {
     this.productsReady=true; this._readyCallbacks.splice(0).forEach(cb=>cb());
     window.dispatchEvent(new CustomEvent('lux:products-loaded',{detail:{ok:!this.loadFailed,count:this.products.length}}));
   },
-  async uploadImages(productId, images) {
-    const client=await LuxSupabase.client(), out=[];
-    for(let i=0;i<images.length;i++) {
-      const value=String(images[i]||'');
-      if(/^https:\/\//i.test(value)) { out.push(value); continue; }
-      if(!value.startsWith('data:image/')) continue;
-      const response=await fetch(value), blob=await response.blob();
-      if(!/^image\/(jpeg|png|webp|gif)$/.test(blob.type)||blob.size>4*1024*1024) throw new Error('Cada imagen debe ser JPG, PNG, WebP o GIF y pesar menos de 4 MB.');
-      const ext={ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' }[blob.type];
-      const path=`${productId}/${crypto.randomUUID()}.${ext}`;
-      const {error}=await client.storage.from('product-images').upload(path,blob,{contentType:blob.type,upsert:false});
-      if(error) throw error;
-      out.push(client.storage.from('product-images').getPublicUrl(path).data.publicUrl);
+ async uploadImages(productId, images) {
+  const client = await LuxSupabase.client();
+  const out = [];
+
+  for (const image of images) {
+    const value = String(image || '');
+
+    // Conserva las imágenes que ya tienen una URL.
+    if (/^https:\/\//i.test(value)) {
+      out.push(value);
+      continue;
     }
-    return out;
+
+    if (!value.startsWith('data:image/')) continue;
+
+    const comma = value.indexOf(',');
+    if (comma === -1) {
+      throw new Error('No se pudo leer la imagen.');
+    }
+
+    const header = value.slice(0, comma);
+    const encoded = value.slice(comma + 1);
+    const match = header.match(
+      /^data:(image\/(?:jpeg|png|webp|gif));base64$/i
+    );
+
+    if (!match || !encoded) {
+      throw new Error('Sube una imagen JPG, PNG, WebP o GIF válida.');
+    }
+
+    const mime = match[1].toLowerCase();
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+
+    const blob = new Blob([bytes], { type: mime });
+
+    if (blob.size > 4 * 1024 * 1024) {
+      throw new Error('Cada imagen debe pesar menos de 4 MB.');
+    }
+
+    const ext = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+      'image/gif': 'gif'
+    }[mime];
+
+    const path = `${productId}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await client.storage
+      .from('product-images')
+      .upload(path, blob, { contentType: mime, upsert: false });
+
+    if (error) throw error;
+
+    const publicUrl = client.storage
+      .from('product-images')
+      .getPublicUrl(path).data.publicUrl;
+
+    out.push(publicUrl);
+  }
+
+  return out;
+}
   },
   rowFor(product) { return { name:product.name, category:product.category, price:product.price, original_price:product.originalPrice, status:product.status, condition:product.condition, stock:product.stock, short_desc:product.shortDesc, description:product.description, specs:product.specs, featured:product.featured, is_new:product.new, image_url:product.image, images:product.images }; },
   async addProduct(product) {
